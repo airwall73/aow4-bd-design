@@ -1,6 +1,6 @@
 # 单位索引表
 
-由 `references/data/` 自动生成（官网 19 Nov 2026 版，生成脚本 `data/build_tables.py`）。
+由 `references/data/` 自动生成（官网 10 Dec 2026 版，生成脚本 `data/build_tables.py`）。
 用途：候选兵种的系统枚举与核心单位的二次核对，按类型标签 Grep 本表，不必每次扫描原始 Units.json。
 
 列含义：名称 | 来源 | 标签 | 面板 | 造价/维护 | DLC。
@@ -241,7 +241,7 @@
 - 守护者 Guardian（guardian） | 文化:建筑师-暗影建筑师 | 护盾单位 | 80命/5防/2抗/0状抗 | 造价120产+100金 维护12金 | Archon Prophecy 执政官预言
 - 戟手 Halberdier | 文化:勤勉 | 长柄武器单位 | 80命/3防/1抗/0状抗 | 造价120产+100金 维护12金 | 本体
 - 治疗尖塔 Healing Spire | 其他 | 塔楼 | 80命/2防/2抗/0状抗 | 造价140产+110金 维护12金 | 本体
-- 霜冻鳐鱼 Hoarfrost Manta | 召唤:呼唤狂野动物 Call Wild Animal（野兽魔典(T1)） | 动物/战斗法师单位/元素/*漂浮/魔法起源 | 40命/0防/1抗/0状抗 | 造价120产+100金 维护12金 | The Silver Seas 白银之海
+- 霜冻鳐鱼 Hoarfrost Manta | 召唤:呼唤狂野动物 Call Wild Animal（野兽魔典(T1)） | 动物/战斗法师单位/元素/*漂浮/魔法起源 | 50命/0防/2抗/0状抗 | 造价120产+100金 维护12金 | The Silver Seas 白银之海
 - 猛犬之主 Houndmaster | 魔典:部落魔典(T1) | 骑兵/远程单位 | 55命/1防/1抗/0状抗 | 造价120产+100金 维护12金 | 本体
 - 猎人蜘蛛 Hunter Spider | 召唤:呼唤狂野动物 Call Wild Animal（野兽魔典(T1)） | 动物/进化/斗士单位/蜘蛛 | 75命/2防/1抗/0状抗 | 造价100产+90金 维护12金 | 本体
 - 寒冰蜘蛛 Ice Spider | 召唤:呼唤狂野动物 Call Wild Animal（野兽魔典(T1)） | 动物/元素/进化/魔法战士单位/蜘蛛 | 75命/2防/2抗/0状抗 | 造价120产+100金 维护12金 | 本体
@@ -501,7 +501,7 @@
 
 ## T5
 - 骇人雾灵 Abominable Mistling | 召唤:图莉亚娜的扭曲术 Thulyana's Contortion | 仙灵/神话单位 | 150命/7防/7抗/11状抗 | 造价400产+300金 维护60金+7帝权 | Secrets of the Archmages 大法师之秘
-- 远古霜冻鳐鱼 Ancient Hoarfrost Manta | 召唤:召唤远古霜冻鳐鱼 Summon Ancient Hoarfrost Manta（永冻冰霜魔典(T4)） | 动物/元素/*漂浮/魔法起源/神话单位 | 150命/7防/7抗/11状抗 | 造价400产+300金 维护60金+7帝权 | The Silver Seas 白银之海
+- 远古霜冻鳐鱼 Ancient Hoarfrost Manta | 召唤:召唤远古霜冻鳐鱼 Summon Ancient Hoarfrost Manta（永冻冰霜魔典(T4)） | 动物/元素/*漂浮/魔法起源/神话单位 | 140命/5防/6抗/11状抗 | 造价400产+300金 维护60金+7帝权 | The Silver Seas 白银之海
 - 星神 Astra | 召唤:召唤星神 Summon Astra（仲裁官魔典(T4)） | 神族/*飞行/魔法起源/神话单位 | 150命/7防/6抗/11状抗 | 造价400产+300金 维护60金+7帝权 | Archon Prophecy 执政官预言
 - 宇宙化身 Avatar of the Cosmos | 召唤:召唤宇宙化身 Summon Avatar of the Cosmos（宇宙魔典(T5)） | 元素/*漂浮/魔法起源/神话单位 | 150命/7防/7抗/11状抗 | 造价400产+400金 维护60金+7帝权 | Secrets of the Archmages 大法师之秘
 - 巴洛炎魔 Balor | 召唤:召唤巴洛炎魔 Summon Balor（恶魔之门魔典(T4)） | *飞行/地狱恶魔/魔法起源/神话单位 | 160命/7防/6抗/11状抗 | 造价400产+300金 维护60金+7帝权 | 本体

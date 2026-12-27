@@ -21,12 +21,14 @@
   python -X utf8 analyze_build.py "文档名.build.json"
   python -X utf8 analyze_build.py "文档名.build.json" --final
   加 --json 可在标准输出读取结构化报告。--final 用于写正文前校验完整路线。
+  建筑师可在顶层或各路线传 monuments，默认 auto，也可 off 或指定逐本建成增量。
 存在校验失败时仍输出完整报告，并以状态码1退出。
 """
 import argparse, json, os, re, sys
 
 import calc
 import validate_tomes as vt
+import snapshot_fields as snapshot
 
 sys.stdout.reconfigure(encoding='utf-8')
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -109,7 +111,7 @@ def unit_source(unit, zh):
 
 def ability_details(slug):
     en = abilities_en.get(slug, {})
-    zh = abilities_zh.get(slug, en)
+    zh = snapshot.card(en, abilities_zh.get(slug, en))
     requisites = [strip_tags(r.get('requisite', '')) for r in en.get('requisites', [])]
     return {
         'slug': slug,
@@ -129,7 +131,7 @@ def ability_details(slug):
 
 def audit_unit(selector, enchantment_selectors, sub=''):
     unit = find_unit(selector, sub)
-    zh = units_zh[id(unit)]
+    zh = snapshot.card(unit, units_zh[id(unit)])
     tags = [abilities_zh.get(p.get('slug'), {}).get('name') or
             abilities_en.get(p.get('slug'), {}).get('name') or p.get('slug')
             for p in unit.get('secondary_passives', [])]
@@ -178,9 +180,12 @@ def audit_unit(selector, enchantment_selectors, sub=''):
     }
 
 
+ROUTE_FIELDS = ('unit', 'enchantments', 'culture', 'sub', 'traits', 'dragon', 'ruler_aff',
+                'tomes', 'monuments')
+
+
 def merged_route(defaults, route):
-    return {key: route.get(key, defaults.get(key)) for key in [
-        'unit', 'enchantments', 'culture', 'sub', 'traits', 'dragon', 'ruler_aff', 'tomes']}
+    return {key: route.get(key, defaults.get(key)) for key in ROUTE_FIELDS}
 
 
 def final_route_errors(report):
@@ -208,8 +213,7 @@ def final_route_errors(report):
 def analyze(request, final=False):
     if not isinstance(request, dict):
         raise ValueError('输入必须是 JSON 对象')
-    defaults = {key: request.get(key) for key in [
-        'unit', 'enchantments', 'culture', 'sub', 'traits', 'dragon', 'ruler_aff', 'tomes']}
+    defaults = {key: request.get(key) for key in ROUTE_FIELDS}
     routes = request.get('routes')
     if routes is None and defaults['unit'] and not final:
         audit = audit_unit(defaults['unit'], defaults.get('enchantments') or [], defaults.get('sub'))
@@ -231,8 +235,11 @@ def analyze(request, final=False):
             if final and not cfg['culture']:
                 raise ValueError('缺少文化 culture')
             validation = vt.validate_route(cfg['culture'], cfg['tomes'], cfg.get('sub') or '',
-                                           cfg.get('traits'), cfg.get('dragon') or '', cfg.get('ruler_aff'))
+                                           cfg.get('traits'), cfg.get('dragon') or '', cfg.get('ruler_aff'),
+                                           monuments=cfg.get('monuments'))
             report['tome_validation'] = validation
+            if validation.get('conditional'):
+                report['conditional'] = True
             report['ok'] = report['ok'] and validation['ok']
         except (ValueError, TypeError, KeyError) as exc:
             report['errors'].append(f'魔典校验：{exc}')
@@ -286,6 +293,8 @@ def analyze(request, final=False):
         reports.append(report)
     result = {'unit_audits': audits, 'routes': reports,
               'ok': not errors and all(a['ok'] for a in audits) and all(r['ok'] for r in reports)}
+    if result['ok'] and any(r.get('conditional') for r in reports):
+        result['conditional'] = True
     if errors:
         result['errors'] = errors
     return result
@@ -307,6 +316,8 @@ def format_report(report):
                      ('单击', ability['single_shot']), ('重复', ability['repeating'])] if enabled]
             lines.append(f'技能：{ability["name"]} | {"/".join(flags) or "非基础/独立"} | '
                          f'射程{ability["range"] or "—"} | {ability["damage"] or "—"} | {ability["description"] or ""}')
+            if 'modifiers' in snapshot.ABILITIES.get(ability['slug'], ()):
+                lines.append('  EN 效果 ' + ' / '.join(m['description'] for m in ability['modifiers']))
         for medal_level, medals in sorted(audit['medals'].items()):
             lines.append(f'{medal_level}：' + '；'.join(f'{m["name"]}={m["description"]}' for m in medals))
         for enchant in audit['enchantments']:
@@ -315,7 +326,8 @@ def format_report(report):
                          f'命中={"/".join(enchant["matched_requisites"]) or "无"} | {enchant["description"]}')
         lines.append('')
     for route in report['routes']:
-        lines.append(f'## 路线：{route["name"]} | {"OK" if route["ok"] else "FAIL"}')
+        verdict = 'FAIL' if not route['ok'] else '有条件通过' if route.get('conditional') else 'OK'
+        lines.append(f'## 路线：{route["name"]} | {verdict}')
         lines.extend(f'ERROR {error}' for error in route['errors'])
         if 'tome_validation' in route:
             lines.append(vt.format_report(route['tome_validation']))
@@ -332,7 +344,10 @@ def format_report(report):
             lines.append(f'{check["label"] or "减益"}：{result["probability"]}% 对状态抗{result["status_resistance"]} '
                          f'→ {result["hit_percent"]:.1f}%')
         lines.append('')
-    lines.append('总校验结果：' + ('全部通过' if report['ok'] else '存在失败项，见上方 FAIL/ERROR'))
+    status = '全部通过' if report['ok'] else '存在失败项，见上方 FAIL/ERROR'
+    if report.get('conditional'):
+        status = '有条件通过，含依赖纪念碑的路线'
+    lines.append('总校验结果：' + status)
     return '\n'.join(lines)
 
 

@@ -11,6 +11,7 @@
 # 同一进程内的数据文件只读取一次；批量查询未找到的项会逐个报告，不中断其他查询。
 import argparse, functools, json, os, re, sys
 from unit_pairs import pair_units
+import snapshot_fields as snapshot
 
 sys.stdout.reconfigure(encoding='utf-8')
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -69,7 +70,10 @@ def unit_summary(u):
     lines = [' | '.join(parts)]
     skills = []
     for s in u.get('abilities', []):
-        abil = ab.get(s.get('slug'))
+        slug = s.get('slug')
+        abil = ab.get(slug)
+        if slug in snapshot.ABILITIES:
+            abil = snapshot.card(ability_map('EN')[slug], abil)
         if not abil: continue
         req = '·'.join(strip_tags(r.get('requisite')) for r in abil.get('requisites', []))
         ap = {'<repeatingaction></repeatingaction>': '重复', '<singleuseaction></singleuseaction>': '单击'}.get(abil.get('actionPoints', ''), '')
@@ -78,7 +82,7 @@ def unit_summary(u):
                             fmt_damage(abil.get('damage'))] if b]
         mods = '；'.join(strip_tags(m.get('description')) for m in abil.get('modifiers', []))
         entry = f"{abil.get('name')}[{'·'.join(bits)}]" if bits else abil.get('name')
-        if mods: entry += f"（{mods[:60]}）"
+        if mods: entry += f"（{mods if slug in snapshot.ABILITIES else mods[:60]}）"
         skills.append(entry)
     if skills: lines.append('  技能: ' + '; '.join(skills))
     return '\n'.join(lines)
@@ -91,7 +95,7 @@ def search(query, kinds):
         for e, z in pairs(fname, key):
             zn, en = (z.get('name') or ''), (e.get('name') or '')
             if not zn and not en: continue
-            rec = (kind, zn, en, z if z else e)
+            rec = (kind, zn, en, snapshot.raw_row(kind, e, z))
             if zn.casefold() == q or en.casefold() == q: exact.append(rec)
             elif q in zn.casefold() or q in en.casefold(): sub.append(rec)
     return exact if exact else sub, bool(exact)
@@ -267,6 +271,8 @@ def main(argv=None):
         for kind, zn, en, entry in hits[:a.max]:
             item = {'type': kind, 'name_zh': zn, 'name_en': en}
             if a.summary and kind == 'units':
+                if entry.get('resid') in snapshot.UNITS and zn:
+                    entry = {**entry, 'name': zn}
                 item['summary'] = unit_summary(entry)
             else:
                 item['data'] = entry

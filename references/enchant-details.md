@@ -1,6 +1,6 @@
 # 附魔与种族转换效果表
 
-由 `references/data/` 自动生成（官网 19 Nov 2026 版，生成脚本 `data/build_tables.py`）。
+由 `references/data/` 自动生成（官网 10 Dec 2026 版，生成脚本 `data/build_tables.py`）。
 用途：核对附魔的实际效果与数值，不必回 Spells.json；适用范围速查仍看 `enchant-map.txt`。
 描述已清洗标签并保留数值；个别词条若与游戏内显示不符，以原始 ZH/Spells.json 为准（可用 `query.py <名称>` 查看原文）。“非魔典来源”的获取途径见 enchant-map.txt 头部说明。
 

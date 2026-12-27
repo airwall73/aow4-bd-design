@@ -1,6 +1,6 @@
 # 单位攻击技能标签表
 
-由 `references/data/` 的 Units.json + Abilities.json 自动生成（官网 19 Nov 2026 版，生成脚本 `data/build_tables.py`）。
+由 `references/data/` 的 Units.json + Abilities.json 自动生成（官网 10 Dec 2026 版，生成脚本 `data/build_tables.py`）。
 标签含义：**基础**=基础攻击；**单击**=单击攻击（Single Shot，享受单击攻击增强）；**重复**=repeating attack（多段攻击，无单击标签）。
 只收录攻击类技能（有伤害或带基础/重复标记）；防御模式、纯被动不列出。同名单位为不同文化变体，以括号内id区分。
 
@@ -227,7 +227,7 @@
 - 守护者 Guardian（guardian） | Archon Prophecy 执政官预言 | 近战攻击 Melee Strike[基础·重复·射程1·10物]
 - 守护者 Guardian（guardian） | Archon Prophecy 执政官预言 | 近战攻击 Melee Strike[基础·重复·射程1·10物]
 - 戟手 Halberdier | 本体 | 近战攻击 Melee Strike[基础·重复·射程1·14物]
-- 霜冻鳐鱼 Hoarfrost Manta | The Silver Seas 白银之海 | 寒霜闪电 Frost Bolts[基础·重复·射程4·12霜]; 寒冷射线 Chilling Ray[单击·射程6·35霜]
+- 霜冻鳐鱼 Hoarfrost Manta | The Silver Seas 白银之海 | 寒霜闪电 Frost Bolts[基础·重复·射程4·12霜]; 寒冷射线 Chilling Ray[单击·射程6·30霜]
 - 猛犬之主 Houndmaster | 本体 | 弱点射击 Weak Point Shot[基础·单击·射程4·24物]
 - 猎人蜘蛛 Hunter Spider | 本体 | 近战攻击 Melee Strike[基础·重复·射程1·10物 4疫]; 巨网 Web[射程1·16物]
 - 寒冰蜘蛛 Ice Spider | 本体 | 魔法打击 Magic Strike[基础·重复·射程1·13霜]; 寒冰巨网 Chilling Web[射程1·16霜]
@@ -487,7 +487,7 @@
 
 ## T5
 - 骇人雾灵 Abominable Mistling | Secrets of the Archmages 大法师之秘 | 魔法打击 Magic Strike[基础·重复·射程1·11疫 11霜]; 迷雾冲刺 Misty Lunge[基础·单击·射程4·22疫 22霜]; 痛苦哀嚎 Pained Cry[15霜]
-- 远古霜冻鳐鱼 Ancient Hoarfrost Manta | The Silver Seas 白银之海 | 冰爆 Ice Blast[基础·单击·射程6·50霜]; 冰冻射线 Freezing Ray[单击·射程6·61霜]; 冰雹风暴 Sleet Storm[射程6·28霜]
+- 远古霜冻鳐鱼 Ancient Hoarfrost Manta | The Silver Seas 白银之海 | 冰爆 Ice Blast[基础·单击·射程4·50霜]; 冰冻射线 Freezing Ray[单击·射程6·61霜]; 冰雹风暴 Sleet Storm[射程6·28霜]
 - 星神 Astra | Archon Prophecy 执政官预言 | 光耀打击 Radiant Strike[基础·重复·射程1·11物 5火 5精]; 神圣斩切 Divine Sundering[基础·单击·射程1·25火 25精]
 - 宇宙化身 Avatar of the Cosmos | Secrets of the Archmages 大法师之秘 | 宇宙闪电 Cosmos Bolts[基础·重复·射程4]
 - 巴洛炎魔 Balor | 本体 | 近战攻击 Melee Strike[基础·重复·射程1·11物 11火]; 混沌烙印 Chaos Brand[单击·射程4·39火]; 山崩地裂 Sunder the Earth[射程1·22物 22火]

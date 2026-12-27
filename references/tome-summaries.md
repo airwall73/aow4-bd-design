@@ -1,6 +1,6 @@
 # 魔典内容蒸馏表
 
-> 由 build_tome_summaries.py 从 references/data（19 Nov 2026）生成，覆盖全部魔典。
+> 由 build_tome_summaries.py 从 references/data（10 Dec 2026）生成，覆盖全部魔典。
 > 用途：魔典初筛与机会成本比较，替代逐本 dump 原始 JSON。
 > 摘要可能截断，**最终选定路线的魔典在写文档与算伤害前必须回 Spells.json 核对原文**；
 > [其他] 类条目（建筑、英雄技能等）的描述取自 Tomes.json 内嵌简介，数值可能已被剥离，需要时查原文。

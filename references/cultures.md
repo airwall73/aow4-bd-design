@@ -1,6 +1,6 @@
 # 文化机制表
 
-由 `references/data/` 自动生成（官网 19 Nov 2026 版，生成脚本 `data/build_tables.py`）。
+由 `references/data/` 自动生成（官网 10 Dec 2026 版，生成脚本 `data/build_tables.py`）。
 用途：设计“某文化BD”时查文化/亚文化机制，不必回原始 JSON 探查。
 
 约定与注意：
